@@ -17,6 +17,10 @@
 namespace local_aiconfig\privacy;
 
 use core_privacy\local\metadata\collection;
+use core_privacy\local\request\approved_contextlist;
+use core_privacy\local\request\approved_userlist;
+use core_privacy\local\request\contextlist;
+use core_privacy\local\request\userlist;
 
 /**
  * Privacy provider for AI Grader Central Config.
@@ -29,7 +33,10 @@ use core_privacy\local\metadata\collection;
  * @copyright  2026 LMS Labs <support@lmshostingservices.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\provider {
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
     /**
      * Describe the data that leaves the site.
      *
@@ -44,5 +51,55 @@ class provider implements \core_privacy\local\metadata\provider {
             'site' => 'privacy:metadata:lmslabs:site',
         ], 'privacy:metadata:lmslabs');
         return $collection;
+    }
+
+    /**
+     * This plugin keeps no personal data on the site, so it holds data in no context.
+     *
+     * @param int $userid
+     * @return contextlist
+     */
+    public static function get_contexts_for_userid(int $userid): contextlist {
+        return new contextlist();
+    }
+
+    /**
+     * This plugin keeps no personal data on the site, so no users are added.
+     *
+     * @param userlist $userlist
+     */
+    public static function get_users_in_context(userlist $userlist) {
+    }
+
+    /**
+     * Nothing to export: request content goes straight to the chosen AI provider and is not stored here.
+     *
+     * @param approved_contextlist $contextlist
+     */
+    public static function export_user_data(approved_contextlist $contextlist) {
+    }
+
+    /**
+     * Nothing to delete: this plugin stores no personal data.
+     *
+     * @param \context $context
+     */
+    public static function delete_data_for_all_users_in_context(\context $context) {
+    }
+
+    /**
+     * Nothing to delete: this plugin stores no personal data.
+     *
+     * @param approved_contextlist $contextlist
+     */
+    public static function delete_data_for_user(approved_contextlist $contextlist) {
+    }
+
+    /**
+     * Nothing to delete: this plugin stores no personal data.
+     *
+     * @param approved_userlist $userlist
+     */
+    public static function delete_data_for_users(approved_userlist $userlist) {
     }
 }
