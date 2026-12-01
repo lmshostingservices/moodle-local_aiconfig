@@ -28,6 +28,7 @@ require_once($CFG->libdir . '/adminlib.php');
 use local_aiconfig\byok\licence;
 use local_aiconfig\byok\router;
 
+require_login();
 admin_externalpage_setup('local_aiconfig_byok');
 $context = context_system::instance();
 require_capability('local/aiconfig:manage', $context);
@@ -88,7 +89,7 @@ if ($action !== '') {
             );
             break;
         case 'savekey':
-            $key = trim(required_param('licencekey', PARAM_RAW_TRIMMED));
+            $key = trim(required_param('licencekey', PARAM_TEXT));
             $payload = $key === '' ? null : licence::install($key);
             if ($payload) {
                 licence::check();
@@ -117,7 +118,8 @@ if ($action !== '') {
                 }
             }
             foreach (['anthropic', 'openai', 'gemini', 'elevenlabs'] as $vendor) {
-                $value = optional_param('key_' . $vendor, null, PARAM_RAW_TRIMMED);
+                $value = optional_param('key_' . $vendor, null, PARAM_TEXT);
+                $value = $value === null ? null : trim($value);
                 // A blank field keeps the saved key; the clear box removes it.
                 if (optional_param('clear_' . $vendor, 0, PARAM_BOOL)) {
                     unset_config('key_' . $vendor, 'local_aiconfig');
