@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_aiconfig';
-$plugin->version   = 2026112800;  // 10-digit Marketplace scheme, v1.2.1.
+$plugin->version   = 2026120700;  // 10-digit Marketplace scheme, v1.2.1.
 $plugin->requires  = 2022041900;
-$plugin->supported = [400, 500];  // Moodle 4.0 to 5.x
+$plugin->supported = [400, 503]; // Moodle 4.0 to 5.3.
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.2.1';
+$plugin->release   = '1.2.2';
