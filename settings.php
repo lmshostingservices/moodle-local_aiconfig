@@ -25,38 +25,42 @@
 defined('MOODLE_INTERNAL') || die();
 
 // Check if user has site config access OR the local/aiconfig:manage capability
-// This allows custom roles like 'lmshsadmin' to manage AI Grader settings
+// This allows custom roles like 'lmshsadmin' to manage AI Grader settings.
 $hasaccess = $hassiteconfig || has_capability('local/aiconfig:manage', context_system::instance());
 
 if ($hasaccess) {
     $settings = new admin_settingpage('local_aiconfig', get_string('pluginname', 'local_aiconfig'));
 
-    // ── Marketplace activation banner (shown only when not yet configured) ──
-    $aiconfig_apikey_set = !empty(trim(get_config('local_aiconfig', 'apikey') ?? ''));
-    if (!$aiconfig_apikey_set) {
+    // Marketplace activation banner (shown only when not yet configured).
+    $aiconfigapikeyset = !empty(trim(get_config('local_aiconfig', 'apikey') ?? ''));
+    if (!$aiconfigapikeyset) {
         $settings->add(new admin_setting_heading(
             'local_aiconfig/marketplace_activate_banner',
             '',
-            '<div style="padding:20px 24px;background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);border-radius:10px;margin:0 0 20px;color:#fff;">' .
+            '<div style="padding:20px 24px;background:linear-gradient(135deg,#6366f1 0%,#4f46e5' .
+                ' 100%);border-radius:10px;margin:0 0 20px;color:#fff;">' .
             '<div style="font-size:20px;font-weight:700;margin:0 0 6px;">🛒 Purchased from Moodle Marketplace?</div>' .
-            '<p style="margin:0 0 14px;opacity:.9;font-size:14px;">Activate your plugin and claim your <strong>200 free starter credits</strong> — takes 30 seconds.</p>' .
+            '<p style="margin:0 0 14px;opacity:.9;font-size:14px;">Activate your plugin and claim your' .
+                ' <strong>200 free starter credits</strong> — takes 30 seconds.</p>' .
             '<a href="https://lms-labs.app/marketplace-setup" target="_blank" ' .
-            '   style="display:inline-block;padding:10px 22px;background:#fff;color:#4f46e5;border-radius:6px;font-weight:700;text-decoration:none;font-size:14px;">' .
+            '   style="display:inline-block;padding:10px' .
+                ' 22px;background:#fff;color:#4f46e5;border-radius:6px;font-weight:700;text-decoration:none;font-size:14px;">' .
             '   Activate at lms-labs.app/marketplace-setup &rarr;' .
             '</a>' .
-            '<p style="margin:14px 0 0;font-size:12px;opacity:.75;">Already have credentials? Enter them in the Site ID and API Key fields below.</p>' .
+            '<p style="margin:14px 0 0;font-size:12px;opacity:.75;">Already have credentials? Enter them in the' .
+                ' Site ID and API Key fields below.</p>' .
             '</div>'
         ));
     }
 
-    // Header description
+    // Header description.
     $settings->add(new admin_setting_heading(
         'local_aiconfig/header',
         get_string('settings_header', 'local_aiconfig'),
         get_string('settings_desc', 'local_aiconfig')
     ));
-    
-    // Site ID
+
+    // Site ID.
     $settings->add(new admin_setting_configtext(
         'local_aiconfig/siteid',
         get_string('siteid', 'local_aiconfig'),
@@ -64,15 +68,15 @@ if ($hasaccess) {
         '',
         PARAM_TEXT
     ));
-    
-    // API Key
+
+    // API Key.
     $settings->add(new admin_setting_configpasswordunmask(
         'local_aiconfig/apikey',
         get_string('apikey', 'local_aiconfig'),
         get_string('apikey_desc', 'local_aiconfig'),
         ''
     ));
-    
+
     // Bring your own AI: licence server (only change this when LMS Labs support asks you to).
     $settings->add(new admin_setting_configtext(
         'local_aiconfig/licenceurl',
@@ -91,7 +95,6 @@ if ($hasaccess) {
     ));
 }
 
-// =========================================================================
 // COMPANION REGISTRATION: gradingform_benchmarks
 // =========================================================================
 // Moodle 4.4's admin tree builder does NOT include gradingform plugins in its
@@ -100,11 +103,12 @@ if ($hasaccess) {
 // inside local_aiconfig/settings.php (which IS always loaded) as the reliable
 // workaround. The page is placed under 'localplugins' (same category as aiconfig)
 // and accessible at: /admin/settings.php?section=gradingformbenchmarks
-// =========================================================================
-if ($hassiteconfig
+// =========================================================================.
+if (
+    $hassiteconfig
     && file_exists($CFG->dirroot . '/grade/grading/form/benchmarks/version.php')
-    && !$ADMIN->locate('gradingformbenchmarks')) {
-
+    && !$ADMIN->locate('gradingformbenchmarks')
+) {
     $gbpage = new admin_settingpage(
         'gradingformbenchmarks',
         get_string('pluginname', 'gradingform_benchmarks')

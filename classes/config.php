@@ -25,10 +25,12 @@
 
 namespace local_aiconfig;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Config.
+ *
+ * @package    local_aiconfig
+ */
 class config {
-    
     /**
      * Get the Site ID from central config.
      *
@@ -38,7 +40,7 @@ class config {
         $siteid = get_config('local_aiconfig', 'siteid');
         return !empty($siteid) ? trim($siteid) : '';
     }
-    
+
     /**
      * Get the API Key from central config.
      *
@@ -48,7 +50,7 @@ class config {
         $apikey = get_config('local_aiconfig', 'apikey');
         return !empty($apikey) ? trim($apikey) : '';
     }
-    
+
     /**
      * Check if central config is properly configured with credentials.
      *
@@ -57,7 +59,7 @@ class config {
     public static function is_configured(): bool {
         return !empty(self::get_site_id()) && !empty(self::get_api_key());
     }
-    
+
     /**
      * Get both credentials at once.
      *

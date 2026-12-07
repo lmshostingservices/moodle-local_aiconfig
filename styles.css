@@ -466,6 +466,7 @@
     .local-aiconfig-byok *,
     .local-aiconfig-byok *::before,
     .local-aiconfig-byok *::after {
+        /* stylelint-disable-next-line declaration-no-important */
         transition: none !important;
     }
 }

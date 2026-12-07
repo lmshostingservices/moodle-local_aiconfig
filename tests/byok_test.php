@@ -20,6 +20,9 @@ use local_aiconfig\byok\ai;
 use local_aiconfig\byok\licence;
 use local_aiconfig\byok\router;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(licence::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(router::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(ai::class)]
 /**
  * Tests for the Bring your own AI licence, routing and vendor calls.
  *
@@ -27,10 +30,10 @@ use local_aiconfig\byok\router;
  * @category   test
  * @copyright  2026 LMS Labs <support@lmshostingservices.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_aiconfig\byok\licence
+ * @covers     \local_aiconfig\byok\router
+ * @covers     \local_aiconfig\byok\ai
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(licence::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(router::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(ai::class)]
 final class byok_test extends \advanced_testcase {
     /** @var string A Markdown code fence (three backticks). */
     private const FENCE = "\x60\x60\x60";

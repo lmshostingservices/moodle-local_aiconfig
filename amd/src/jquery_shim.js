@@ -1,5 +1,5 @@
 /**
- * jQuery .default shim — local_aiconfig
+ * JQuery .default shim — local_aiconfig
  *
  * Fixes "(0, _jquery.default) is not a function" crash from Babel-compiled
  * AMD modules (e.g. theme first.js) that use `import $ from 'jquery'`.
@@ -11,7 +11,7 @@
  * Also provides logErrors() used by the PHP → console bridge.
  *
  * @module     local_aiconfig/jquery_shim
- * @package    local_aiconfig
+ * @package
  * @copyright  2025 Essay Grader AI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

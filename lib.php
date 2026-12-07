@@ -24,7 +24,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// ─────────────────────────────────────────────────────────────────────────────
 // PHP → browser console bridge
 // Captures PHP errors/warnings/notices and stores them in a global array.
 // local_aiconfig_before_footer() then outputs them via Moodle's AMD API,
@@ -32,7 +31,7 @@ defined('MOODLE_INTERNAL') || die();
 //
 // Fatal errors are written to PHP's error_log instead of the page, because
 // the page output buffer may be in an undefined state when shutdown fires.
-// ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────.
 global $CFG;
 if (isset($CFG) && !empty($CFG->debug)) {
     if (!isset($GLOBALS['_aiconfig_php_errors'])) {
@@ -46,7 +45,7 @@ if (isset($CFG) && !empty($CFG->debug)) {
             'errfile' => $errfile,
             'errline' => $errline,
         ];
-        return false; // let Moodle's default handler continue
+        return false; // Let Moodle's default handler continue.
     });
 
     // Catch fatal errors that set_error_handler cannot intercept.
@@ -61,7 +60,8 @@ if (isset($CFG) && !empty($CFG->debug)) {
         if (!in_array($last['type'], $fatal, true)) {
             return;
         }
-        // Safe: error_log() goes to the server log, never to page output.
+        // Safe: error_log() goes to the server log, never to page output. debugging() is not usable after a fatal error.
+        // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative
         error_log('local_aiconfig: PHP Fatal [' . $last['type'] . ']: '
                   . $last['message'] . ' in ' . $last['file']
                   . ' on line ' . $last['line']);
@@ -93,16 +93,16 @@ function local_aiconfig_before_footer(): void {
     // Legacy path for Moodle < 4.3 only.
     global $PAGE;
 
-    // ── 1. jQuery .default shim via Moodle AMD API ────────────────────────────
+    // 1. jQuery .default shim via Moodle AMD API
     $PAGE->requires->js_call_amd('local_aiconfig/jquery_shim', 'init');
 
-    // ── 2. PHP error bridge (debug-only) ─────────────────────────────────────
+    // 2. PHP error bridge (debug-only)
     $errors = $GLOBALS['_aiconfig_php_errors'] ?? [];
     if (empty($errors)) {
         return;
     }
 
-    $amdErrors = [];
+    $amderrors = [];
     foreach ($errors as $e) {
         $errno = $e['errno'];
         $short = basename($e['errfile']);
@@ -119,7 +119,7 @@ function local_aiconfig_before_footer(): void {
             $method = 'error';
         }
 
-        $amdErrors[] = [
+        $amderrors[] = [
             'method' => $method,
             'msg'    => "{$label}: {$e['errstr']} in {$short} on line {$e['errline']}",
         ];
@@ -127,12 +127,12 @@ function local_aiconfig_before_footer(): void {
 
     // Moodle warns when js_call_amd arguments exceed 1024 characters.
     // Check the payload size first and fall back to error_log() if too large.
-    $encoded = json_encode($amdErrors);
+    $encoded = json_encode($amderrors);
     if (strlen($encoded) <= 900) {
-        $PAGE->requires->js_call_amd('local_aiconfig/jquery_shim', 'logErrors', [$amdErrors]);
+        $PAGE->requires->js_call_amd('local_aiconfig/jquery_shim', 'logErrors', [$amderrors]);
     } else {
         foreach ($errors as $e) {
-            error_log('local_aiconfig PHP bridge: ' . $e['errstr'] . ' in ' . $e['errfile'] . ':' . $e['errline']);
+            debugging('local_aiconfig PHP bridge: ' . $e['errstr'] . ' in ' . $e['errfile'] . ':' . $e['errline'], DEBUG_DEVELOPER);
         }
     }
 }
@@ -140,19 +140,19 @@ function local_aiconfig_before_footer(): void {
 /**
  * Get the AI Grader API key from central config or fallback to plugin-specific config.
  *
- * @param string $fallback_plugin Optional plugin component to check for fallback API key
+ * @param string $fallbackplugin Optional plugin component to check for fallback API key
  * @return string|null The API key or null if not configured
  */
-function local_aiconfig_get_apikey($fallback_plugin = null) {
-    // First try central config
+function local_aiconfig_get_apikey($fallbackplugin = null) {
+    // First try central config.
     $apikey = trim(get_config('local_aiconfig', 'apikey') ?? '');
     if (!empty($apikey)) {
         return $apikey;
     }
 
-    // Fallback to plugin-specific config if provided
-    if (!empty($fallback_plugin)) {
-        $apikey = trim(get_config($fallback_plugin, 'apikey') ?? '');
+    // Fallback to plugin-specific config if provided.
+    if (!empty($fallbackplugin)) {
+        $apikey = trim(get_config($fallbackplugin, 'apikey') ?? '');
         if (!empty($apikey)) {
             return $apikey;
         }
@@ -164,19 +164,19 @@ function local_aiconfig_get_apikey($fallback_plugin = null) {
 /**
  * Get the AI Grader Site ID from central config or fallback to plugin-specific config.
  *
- * @param string $fallback_plugin Optional plugin component to check for fallback Site ID
+ * @param string $fallbackplugin Optional plugin component to check for fallback Site ID
  * @return string|null The Site ID or null if not configured
  */
-function local_aiconfig_get_siteid($fallback_plugin = null) {
-    // First try central config
+function local_aiconfig_get_siteid($fallbackplugin = null) {
+    // First try central config.
     $siteid = trim(get_config('local_aiconfig', 'siteid') ?? '');
     if (!empty($siteid)) {
         return $siteid;
     }
 
-    // Fallback to plugin-specific config if provided
-    if (!empty($fallback_plugin)) {
-        $siteid = trim(get_config($fallback_plugin, 'siteid') ?? '');
+    // Fallback to plugin-specific config if provided.
+    if (!empty($fallbackplugin)) {
+        $siteid = trim(get_config($fallbackplugin, 'siteid') ?? '');
         if (!empty($siteid)) {
             return $siteid;
         }

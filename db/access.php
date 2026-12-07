@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$capabilities = array(
-    'local/aiconfig:manage' => array(
+$capabilities = [
+    'local/aiconfig:manage' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
-        'archetypes' => array(
+        'archetypes' => [
             'manager' => CAP_ALLOW,
-        ),
-    ),
-);
+        ],
+    ],
+];

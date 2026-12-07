@@ -43,7 +43,7 @@ class before_footer {
         global $PAGE;
 
         // 1. jQuery .default shim — fixes "(0, _jquery.default) is not a function"
-        //    from Babel-compiled AMD modules that use `import $ from 'jquery'`.
+        // from Babel-compiled AMD modules that use `import $ from 'jquery'`.
         $PAGE->requires->js_call_amd('local_aiconfig/jquery_shim', 'init');
 
         // 2. PHP error bridge (debug-only).
@@ -52,7 +52,7 @@ class before_footer {
             return;
         }
 
-        $amdErrors = [];
+        $amderrors = [];
         foreach ($errors as $e) {
             $errno = $e['errno'];
             $short = basename($e['errfile']);
@@ -69,7 +69,7 @@ class before_footer {
                 $method = 'error';
             }
 
-            $amdErrors[] = [
+            $amderrors[] = [
                 'method' => $method,
                 'msg'    => "{$label}: {$e['errstr']} in {$short} on line {$e['errline']}",
             ];
@@ -77,12 +77,15 @@ class before_footer {
 
         // Moodle warns when js_call_amd arguments exceed 1024 characters.
         // Check the payload size first and fall back to error_log() if too large.
-        $encoded = json_encode($amdErrors);
+        $encoded = json_encode($amderrors);
         if (strlen($encoded) <= 900) {
-            $PAGE->requires->js_call_amd('local_aiconfig/jquery_shim', 'logErrors', [$amdErrors]);
+            $PAGE->requires->js_call_amd('local_aiconfig/jquery_shim', 'logErrors', [$amderrors]);
         } else {
             foreach ($errors as $e) {
-                error_log('local_aiconfig PHP bridge: ' . $e['errstr'] . ' in ' . $e['errfile'] . ':' . $e['errline']);
+                debugging(
+                    'local_aiconfig PHP bridge: ' . $e['errstr'] . ' in ' . $e['errfile'] . ':' . $e['errline'],
+                    DEBUG_DEVELOPER
+                );
             }
         }
     }
